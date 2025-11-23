@@ -13,15 +13,12 @@ class EditStudent extends Component
     public Student $student;
     public $class_id;
 
-    // protected $rules = [
-    //     'name' => 'required|min:5',
-    //     'class_id' => 'required',
-    //     'section_id' => 'required'
-    // ];
+    public $email;
 
     public function mount() {
         $this->fill($this->student->only([
             'class_id',
+            'email'
         ]));
         $this->form->setStudent($this->student);
     }
@@ -38,7 +35,11 @@ class EditStudent extends Component
     }
 
     public function updateStudent() {
-        $this->form->updateStudent($this->class_id);
+        $this->validate([
+            'email' => ['required', 'email', \Illuminate\Validation\Rule::unique('students', 'email')->ignore($this->student->id)],
+            'class_id' => ['required', 'numeric']
+        ]);
+        $this->form->updateStudent($this->class_id, $this->email);
         return $this->redirect(route('students.index'), navigate: true);
     }
 }

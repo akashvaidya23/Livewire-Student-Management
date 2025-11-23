@@ -13,11 +13,11 @@
 
             <flux:navlist variant="outline">
                 <flux:navlist.group :heading="__('Platform')" class="grid">
-                    <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
+                    <flux:navlist.item icon="home" wire:navigate :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
                 </flux:navlist.group>
 
                 <flux:navlist.group class="grid">
-                    <flux:navlist.item icon="home" :href="route('students.index')" :current="request()->routeIs('students.index')" wire:navigate>{{ __('Students') }}</flux:navlist.item>
+                    <flux:navlist.item icon="home" wire:navigate :href="route('students.index')" :current="request()->routeIs('students.index')" wire:navigate>{{ __('Students') }}</flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
 
