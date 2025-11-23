@@ -18,12 +18,9 @@ class CreateStudentForm extends Form
     #[Validate('required')]
     public $section_id;
 
-
     public $sections = [];
 
     public function storeStudent($class_id) {
-        $this->validate();
-
         Student::create([
             'name' => $this->name,
             'email' => $this->email,

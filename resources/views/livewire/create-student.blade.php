@@ -17,7 +17,7 @@
                                 <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
                                 <input type="text" id="name" wire:model="form.name"
                                     class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm @error('name') text-red-900 focus:ring-red-500 focus:border-red-500 border-red-300 @enderror" />
-                                    @error('name')
+                                    @error('form.name')
                                         <p class="mt-1 text-sm text-red-500">
                                             {{ $message }}
                                         </p>
@@ -30,7 +30,7 @@
                                     Address</label>
                                 <input type="email" id="email" autocomplete="email" wire:model="form.email"
                                     class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm @error('email') text-red-900 focus:ring-red-500 focus:border-red-500 border-red-300 @enderror" />
-                                    @error('email')
+                                    @error('form.email')
                                         <p class="mt-1 text-sm text-red-500">
                                             {{ $message }}
                                         </p>
@@ -66,7 +66,7 @@
                                         <option value="{{ $section->id }}">{{ $section->name }}</option>
                                     @endforeach
                                 </select>
-                                @error('section_id')
+                                @error('form.section_id')
                                     <p class="mt-1 text-sm text-red-500">
                                         {{ $message }}
                                     </p>

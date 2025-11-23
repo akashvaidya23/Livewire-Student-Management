@@ -14,9 +14,6 @@ class UpdateStudentForm extends Form
     #[Validate('required')]
     public $name;
 
-    #[Validate('required|email|unique:users')]
-    public $email; 
-
     #[Validate('required')]
     public $section_id;
 
@@ -27,7 +24,6 @@ class UpdateStudentForm extends Form
 
         $this->fill($student->only([
             'name',
-            'email',
             'class_id',
             'section_id'
         ]));
@@ -37,14 +33,11 @@ class UpdateStudentForm extends Form
 
     }
 
-    public function updateStudent($class_id) {
-        $this->validate([
-            'email' => ['required', 'email', \Illuminate\Validation\Rule::unique('students', 'email')->ignore($this->student->id)]
-        ]);
-
+    public function updateStudent($class_id, $email) {
+        $this->validate();
         $this->student->update([
             'name' => $this->name,
-            'email' => $this->email,
+            'email' => $email,
             'class_id' => $class_id,
             'section_id' => $this->section_id
         ]);
